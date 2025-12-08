@@ -266,6 +266,7 @@ def abrir_cliente(request):
     return render(request, 'clientes.html', {'form': form, 'titulo_pagina': 'Novo Cliente'})
 
 
+@login_required_custom
 def salvar_cliente(request):
     if request.method == "POST":
         form = ClienteForm(request.POST)
@@ -277,6 +278,7 @@ def salvar_cliente(request):
     return render(request, 'clientes.html', {'form': form, 'titulo_pagina': 'Novo Cliente'})
 
 
+@login_required_custom
 def lista_cliente(request):
     filtro = request.GET.get('filtro')
     
@@ -297,6 +299,7 @@ def emitir_orcamento(request):
     return render(request, 'emitir_orcamento.html', {'range_3': range(1, 4)})
 
 
+@login_required_custom
 def salvar_orcamento(request):
     if request.method == "POST":
         cliente = request.POST.get('cliente', '').strip()
@@ -385,6 +388,7 @@ def salvar_orcamento(request):
         return redirect('emitir_orcamento')
 
 
+@login_required_custom
 def orcamentos_emitidos(request):
     filtro = request.GET.get('filtro')
     email_enviado = request.GET.get('email_enviado')
@@ -596,6 +600,7 @@ def relatorio_estoque(request):
         'data_hora_relatorio': timezone.now()
     })
 
+@login_required_custom
 def relatorio_entrada(request):
     periodo = request.GET.get('periodo')
     produtos = Produto.objects.all()
@@ -647,6 +652,7 @@ def relatorio_entrada(request):
     return render(request, 'relatorio_entrada.html', {'produtos': produtos_com_entrada})
 
 
+@login_required_custom
 def relatorio_saida(request):
     if request.method == 'POST':
         usuario_logado = request.session.get('usuario_logado')
